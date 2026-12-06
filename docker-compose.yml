@@ -1,0 +1,41 @@
+services:
+  store:
+    build:
+      context: .
+      dockerfile: src/Build.Store/Dockerfile
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      DataDirectory: /data
+    volumes:
+      - store_data:/data
+
+  analyze:
+    build:
+      context: .
+      dockerfile: src/Build.Analysis/Dockerfile
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      StoreUrl: http://store:8080
+      DataDirectory: /data
+    volumes:
+      - reports_data:/data
+    depends_on:
+      - store
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Build.Gateway/Dockerfile
+    environment:
+      ASPNETCORE_HTTP_PORTS: 8080
+      StoreUrl: http://store:8080
+      AnalyzeUrl: http://analyze:8080
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - store
+      - analyze
+
+volumes:
+  store_data:
+  reports_data:

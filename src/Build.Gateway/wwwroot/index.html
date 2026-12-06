@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ВышBuild</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ВышBuild</h1>
+      <a href="/swagger">Swagger API</a>
+    </header>
+
+    <div class="columns">
+      <section>
+        <h2>Сдать работу</h2>
+        <form id="upload">
+          <label>Студент<input name="student" required maxlength="120" placeholder="Имя и фамилия"></label>
+          <label>ID задания<input name="assignmentId" required maxlength="80" placeholder="ДЗ-3"></label>
+          <label>Исходник или ZIP до 10 МиБ<input name="file" type="file" required></label>
+          <button type="submit">Отправить на проверку</button>
+        </form>
+        <div id="upload-result" aria-live="polite"></div>
+      </section>
+
+      <section>
+        <h2>Отчёты по заданию</h2>
+        <form id="lookup">
+          <label>ID задания<input name="assignmentId" required maxlength="80" placeholder="ДЗ-3"></label>
+          <button type="submit">Показать отчёты</button>
+        </form>
+        <div id="summary-result" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <template id="report">
+      <article class="report">
+        <span class="status"></span>
+        <p class="student"></p>
+        <p class="file muted"></p>
+        <details>
+          <summary>Детали проверки</summary>
+          <ul></ul>
+          <p class="date muted"></p>
+          <p class="id muted"></p>
+          <a class="report-link">JSON отчёта</a>
+        </details>
+      </article>
+    </template>
+  </main>
+</body>
+</html>

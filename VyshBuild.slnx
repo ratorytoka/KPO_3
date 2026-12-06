@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Build.Analysis/Build.Analysis.csproj" />
+    <Project Path="src/Build.Gateway/Build.Gateway.csproj" />
+    <Project Path="src/Build.Shared/Build.Shared.csproj" />
+    <Project Path="src/Build.Store/Build.Store.csproj" />
+  </Folder>
+</Solution>
